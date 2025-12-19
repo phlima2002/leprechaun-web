@@ -1,26 +1,185 @@
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
+@theme {
+  /* --- 1. Fontes --- */
+  --font-serif: "Space Grotesk", "ui-sans-serif", "system-ui";
+  --font-sans: "Satoshi", "ui-sans-serif", "system-ui", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* --- 2. Cores (Mapeamento Simples) --- */
+  /* Note que removi o "hsl()" daqui. Ele agora vive lá embaixo no :root */
+  
+  /* Paleta Gold */
+  --color-gold-50: var(--color-gold-50);
+  --color-gold-100: var(--color-gold-100);
+  --color-gold-200: var(--color-gold-200);
+  --color-gold-300: var(--color-gold-300);
+  --color-gold-400: var(--color-gold-400);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-600: var(--color-gold-600);
+  --color-gold-700: var(--color-gold-700);
+  --color-gold-800: var(--color-gold-800);
+  --color-gold-900: var(--color-gold-900);
+
+  /* Paleta Woodsmoke */
+  --color-woodsmoke-800: var(--color-woodsmoke-800);
+  --color-woodsmoke-900: var(--color-woodsmoke-900);
+  --color-woodsmoke-950: var(--color-woodsmoke-950);
+
+  /* Paleta White */
+  --color-white: var(--color-white);
+  --color-white-200: var(--color-white-200);
+  --color-white-1000: var(--color-white);
+
+  /* Cores Soltas */
+  --color-green: var(--color-green);
+  --color-blue: var(--color-blue);
+
+  /* Cores Semânticas (Shadcn) */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* --- 3. Outros --- */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --shadow-xs: 0px 1px 2px 0px #0000000D;
+  --shadow-sm: 0px 1px 2px -1px #0000001A, 0px 1px 3px 0px #0000001A;
+  --shadow-md: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
+  --shadow-lg: 0px 4px 6px -4px #0000001A, 0px 10px 15px -3px #0000001A;
+  --shadow-xl: 0px 8px 10px -6px #0000001A, 0px 20px 25px -5px #0000001A;
+  --shadow-2xl: 0px 25px 50px -12px #00000040;
+  --shadow-inner: 0px 2px 4px 0px #0000000D inset;
+  --shadow-gold: 0px 0px 6px 0px #FFE297;
+
+  --background-image-main-gradient: linear-gradient(90.78deg, #FFFFB7 0%, #FFE297 3.29%, #F8D57B 20.39%, #FFEEB4 37.13%, #F0C34E 85.19%, #FEEAB7 100%, #FEFFF1 100%);
+  --background-image-green-gradient: linear-gradient(102.16deg, #74FFDE 0%, #00DE73 25%, #41F09C 51%, #03D26E 77%, #00C466 100%);
+  --background-image-orange-gradient: linear-gradient(102.16deg, #FF7962 0%, #FF9F8F 51%, #FF4B2C 77%, #FF7962 100%);
+  --background-image-blue-gradient: linear-gradient(102.16deg, #74C0FF 0%, #007ADE 25%, #41DFF0 51%, #0371D2 77%, #0069C4 100%);
+  --background-image-pink-gradient: linear-gradient(102.16deg, #D874FF 0%, #DE00D3 25%, #F041E4 51%, #C103D2 77%, #C400B7 100%);
+  --background-image-litblue-gradient: linear-gradient(102.16deg, #62D8FF 0%, #8FFFDD 51%, #2CA7FF 77%, #62E2FF 100%);
+  --background-image-lime-yellow-gradient: linear-gradient(90.78deg, #FFFFB7 0%, #FFFD97 3.29%, #A9F87B 20.39%, #F3FFB4 37.13%, #E0F04E 85.19%, #FEEAB7 100%, #FEFFF1 100%);
+  --background-image-purple-gradient: linear-gradient(102.16deg, #CC74FF 0%, #9800DE 25%, #9B41F0 51%, #5603D2 77%, #5800C4 100%);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .dot {
+    height: 30px;
+    width: 30px;
+    background-color: #000;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .text-gold-shadow {
+    text-shadow: 0 2px 5px rgba(255, 215, 0, 0.6);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* --- DEFINIÇÃO DAS CORES (A Mágica acontece aqui) --- */
+@layer base {
+  :root {
+    /* AGORA COM O WRAPPER HSL DIRETO NA VARIÁVEL */
+    --color-gold-50: hsl(60 9% 95%);
+    --color-gold-100: hsl(60 28% 86%);
+    --color-gold-200: hsl(43 41% 80%);
+    --color-gold-300: hsl(43 50% 73%);
+    --color-gold-400: hsl(43 68% 62%);
+    --color-gold-500: hsl(43 68% 62%);
+    --color-gold-600: hsl(43 74% 55%);
+    --color-gold-700: hsl(43 90% 39%);
+    --color-gold-800: hsl(43 100% 31%);
+    --color-gold-900: hsl(41 100% 27%);
+
+    --color-woodsmoke-800: hsl(240 7% 16%);
+    --color-woodsmoke-900: hsl(240 11% 10%);
+    --color-woodsmoke-950: hsl(240 22% 6%);
+
+    --color-green: hsl(148 97% 46%);
+    --color-blue: hsl(206 82% 59%);
+
+    --color-white: hsl(0 0% 100%);
+    --color-white-200: hsl(0 0% 59%);
+
+    /* SEMÂNTICOS */
+    --background: var(--color-woodsmoke-950);
+    --foreground: var(--color-white);
+    
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(0 0% 3.9%);
+    
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(0 0% 3.9%);
+    
+    --primary: hsl(0 0% 9%);
+    --primary-foreground: hsl(0 0% 98%);
+    
+    --secondary: hsl(0 0% 96.1%);
+    --secondary-foreground: hsl(0 0% 9%);
+    
+    --muted: var(--color-white-200);
+    --muted-foreground: hsl(0 0% 45.1%);
+    
+    --accent: hsl(0 0% 96.1%);
+    --accent-foreground: hsl(0 0% 9%);
+    
+    --destructive: hsl(0 84.2% 60.2%);
+    --destructive-foreground: hsl(0 0% 98%);
+    
+    --border: var(--color-woodsmoke-900);
+    --input: hsl(0 0% 89.8%);
+    --ring: var(--color-white);
+    
+    --chart-1: hsl(45 100% 79%);
+    --chart-2: hsl(173 58% 39%);
+    --chart-3: hsl(197 37% 24%);
+    --chart-4: hsl(43 74% 66%);
+    --chart-5: hsl(27 87% 67%);
+    
+    --radius: 0.625rem;
+  }
+
+  html, body {
+    @apply bg-background text-foreground;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /* Helpers */
+  .no-spinner::-webkit-inner-spin-button,
+  .no-spinner::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .no-spinner {
+    -moz-appearance: textfield;
+  }
 }
